@@ -112,6 +112,3 @@ The following files are third-party code or are based on it. Check the respectiv
 - `benchmark_func_mod.m`, `test function matlab files/`: CEC 2005 benchmark by J. J. Liang and P. N. Suganthan. `benchmark_func_mod.m` is modified to return a function handle.
 - `RankSVM.cpp`, `GetSVMRank_FAST.m`: RankSVM implementation (source not stated).
 
-## Acknowledgments
-
-This work was supported by JSPS KAKENHI Grant Number 21K17826.
