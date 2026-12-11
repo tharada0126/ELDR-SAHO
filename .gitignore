@@ -1,0 +1,47 @@
+# 許可リスト方式: ルート直下はすべて無視し、論文の実験に必要なファイルだけを追跡する
+/*
+
+# --- ドキュメント ---
+!/.gitignore
+!/README.md
+
+# --- サロゲートモデル ---
+!/ELDR.m
+!/fELDR.m
+!/ActivationFunction.m
+!/wELDR.m
+!/RBF.m
+!/RBF_eval.m
+!/GetSVMRank_FAST.m
+!/RankSVM.cpp
+!/RankSVM.mexw64
+!/RankSVM.mexmaci64
+
+# --- SAEA 本体 ---
+!/SAHO.m
+!/ELDR_SAHO.m
+!/ELDR_SAHO_CAIS.m
+!/fELDR_SAHO.m
+!/fELDR_SAHO_only_train.m
+
+# --- 実験スクリプト ---
+!/SurrogatePerformance.m
+!/calc_performance_metric.m
+!/summarize_accuracy.m
+!/Exp_ELDR_SAHO.m
+!/Exp_SAHO.m
+!/Test_ELDR_SAHO.m
+!/fELDR_eval.m
+
+# --- ベンチマーク関数・ユーティリティ ---
+!/FITNESS.m
+!/benchmark_func_mod.m
+!/variable_domain.m
+!/kendall_tau.m
+!/test function matlab files/
+
+# --- 論文の値と一致した参照用結果 ---
+!/acc_result.csv
+!/fELDR_test/
+/fELDR_test/*
+!/fELDR_test/table.tex
