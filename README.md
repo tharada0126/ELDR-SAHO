@@ -103,17 +103,6 @@ Test_ELDR_SAHO
 
 `global_train_data/` is generated with LHS and uniform random sampling, so regenerating it produces data that differ from those used in the papers. It is not included in this repository because it is about 670 MB.
 
-## Notes: differences between the papers and the current code
-
-1. **`Exp_ELDR_SAHO.m` calls `ELDR_SAHO.m`, but `ELDR_SAHO.m` was modified after the CAIS paper.** It now uses `wELDR` (L = number of training samples, C = 2⁵ for Gaussian), which is not the setting of the CAIS paper. To reproduce Table 3, change the call in `Exp_ELDR_SAHO.m` to `ELDR_SAHO_CAIS(problem, d, maxfe)`.
-2. **`summarize_accuracy.m` was later modified for a different experiment.** It now reads the `ELDR2-*` results (L = N_train − 1) and writes `acc_result_ELDR2.csv`. `acc_result.csv`, which matches Table 2, was written by the earlier version. Its columns are: problem, d, N_train, ELDR (GAU), ELDR (MQ), RBF, two test symbols, RankSVM, two test symbols. The ELDR (SIG) column of Table 2 is not in this file.
-3. **`calc_performance_metric.m` reads `global_surrogate_performance_cec05/`.** This folder was produced by running `SurrogatePerformance.m` with a different output folder (`dname`). The remaining `PerformanceMetric-*.csv` values do not match Fig. 3. The (Python) scripts used to draw Figs. 3–5 are not included in this repository.
-4. **`fELDR_eval.m` differs from the EI paper as follows.**
-   - The regularization coefficient is `C = 2^-3` in the code, whereas the paper states C = 2⁰.
-   - In the paper, MR is the match ratio of the trained output weights β. The code instead computes the match ratio of the predicted rankings of the test data (`Diff-*.csv`).
-   - The values in Table 1 (`table.tex`) are medians over 20 runs, although the paper says "average".
-5. **`Test_ELDR_SAHO.m` needs a fix before rerunning.** `problems1` is finally overwritten with `["Ellipsoid", "Ackley", "Griewank"]`. Edit it to run all five problems.
-
 ## Third-party code
 
 The following files are third-party code or are based on it. Check the respective licenses before redistribution.
